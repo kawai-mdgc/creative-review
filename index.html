@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Creative Review</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%230a0a0a%27/%3E%3Crect x=%2714%27 y=%2718%27 width=%2734%27 height=%2730%27 rx=%275%27 fill=%27none%27 stroke=%27%23fff%27 stroke-width=%274%27/%3E%3Ccircle cx=%2746%27 cy=%2720%27 r=%2712%27 fill=%27%230a0a0a%27/%3E%3Ccircle cx=%2746%27 cy=%2720%27 r=%278.5%27 fill=%27%23fff%27/%3E%3Ccircle cx=%2746%27 cy=%2720%27 r=%273.2%27 fill=%27%230a0a0a%27/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
 <style>
   /* 構成: 上にヘッダー(右端に「Googleでログイン」)、ヒーロー+見本、特長、使い方、ブランド共有、フッター。白黒のモノクロ */
@@ -100,6 +101,11 @@
   .card p { margin-top: 10px; font-size: 14px; color: var(--muted); }
   .card.dash { border-style: dashed; border-color: var(--line-strong); background: transparent; }
 
+  .setup { display: grid; grid-template-columns: 1fr 1.4fr; gap: 16px; margin-top: 32px; align-items: start; }
+  .list { margin: 12px 0 0; padding-left: 1.2em; color: var(--muted); font-size: 14px; }
+  .code { margin: 12px 0 0; padding: 14px 16px; background: var(--surface-2); border-radius: 12px; font: 13px/1.7 ui-monospace, "SF Mono", Menlo, monospace; overflow-x: auto; max-width: 100%; }
+  code { background: var(--surface-2); border-radius: 6px; padding: 1px 6px; font: 12.5px ui-monospace, "SF Mono", Menlo, monospace; }
+  .row-btn { display: flex; align-items: center; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
   .closing { text-align: center; }
   .closing h2 { max-width: 28rem; margin: 0 auto; }
   .closing .cta-row { justify-content: center; }
@@ -111,11 +117,12 @@
     .grid3 { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr 1fr; }
     .share { grid-template-columns: 1fr; }
+    .setup { grid-template-columns: 1fr; }
     section { padding-block: 52px; }
   }
   @media (max-width: 480px) {
     .steps { grid-template-columns: 1fr; }
-    .btn-login-text { display: none; }
+    .nav-how { display: none; }
     .banner .t2 { font-size: 17px; }
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -129,14 +136,12 @@
 <header>
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Creative Review">
-      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--ink)"/><circle cx="32" cy="32" r="14" fill="var(--bg)"/><circle cx="32" cy="32" r="5" fill="var(--ink)"/></svg>
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--ink)"/><rect x="14" y="18" width="34" height="30" rx="5" fill="none" stroke="var(--bg)" stroke-width="4"/><circle cx="46" cy="20" r="12" fill="var(--ink)"/><circle cx="46" cy="20" r="8.5" fill="var(--bg)"/><circle cx="46" cy="20" r="3.2" fill="var(--ink)"/></svg>
       Creative Review
     </a>
     <span class="grow"></span>
-    <button class="btn btn-ink" type="button" id="login" aria-label="Googleでログイン">
-      <svg class="gicon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.3c1.9-1.8 2.9-4.4 2.9-7.3Z"/><path fill="#fff" opacity=".85" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.600-4.100H3v2.600A10 10 0 0 0 12 22Z"/><path fill="#fff" opacity=".7" d="M6.400 13.900a6 6 0 0 1 0-3.800V7.500H3a10 10 0 0 0 0 9l3.400-2.600Z"/><path fill="#fff" opacity=".55" d="M12 6c1.500 0 2.800.5 3.800 1.500l2.900-2.900A10 10 0 0 0 3 7.500l3.400 2.600C7.200 7.800 9.400 6 12 6Z"/></svg>
-      <span class="btn-login-text">Googleでログイン</span><span class="btn-login-short" hidden>ログイン</span>
-    </button>
+    <a class="btn btn-ghost nav-how" href="#start">始め方</a>
+    <a class="btn btn-ink" href="http://localhost:3000" id="open-tool" title="自分のMacで動かしているツールを開きます">ツールを開く</a>
   </div>
 </header>
 
@@ -147,10 +152,10 @@
       <h1>直す場所が、<br><span>一目でわかる。</span></h1>
       <p class="lead">バナー・LP・SNS画像をアップロードするだけ。改善点を画像の上にピンで示し、「どこを・どう変えるか」まで具体的に提案します。AIで直すための依頼文も作れます。</p>
       <div class="cta-row">
-        <button class="btn btn-ink btn-lg" type="button" id="start">Googleでログインして始める <span aria-hidden="true">→</span></button>
+        <a class="btn btn-ink btn-lg" href="#start">始め方を見る <span aria-hidden="true">→</span></a>
         <a class="btn btn-ghost btn-lg" href="#how">使い方を見る</a>
       </div>
-      <p class="note">会社のGoogleアカウントでログインできます。ブランドの登録・変更は、デザイナーだけが行えます。</p>
+      <p class="note">ツールは、各自のMacで動かします。会社のGoogleアカウントでログインして使います。</p>
     </div>
 
     <div class="mock" aria-hidden="true">
@@ -191,7 +196,7 @@
 
   <section id="how" class="wrap">
     <h2>使い方</h2>
-    <p class="sub">ログインしたら、画像を入れて、直したい方向を選ぶだけです。</p>
+    <p class="sub">ツールを開いたら、画像を入れて、直したい方向を選ぶだけです。</p>
     <ol class="steps">
       <li><span class="num">1</span><h3>画像を入れる</h3><p>バナー・LP・SNS画像をドラッグ、または⌘Vで貼り付けます。</p></li>
       <li><span class="num">2</span><h3>ブランドと方向を選ぶ</h3><p>登録済みのブランドと、「AI感をなくす」などの直し方を選びます。</p></li>
@@ -217,27 +222,47 @@
     </section>
   </div>
 
-  <section class="wrap closing">
-    <h2>まず1枚、レビューしてみる</h2>
-    <p class="sub" style="margin-inline:auto">会社のGoogleアカウントで、すぐに始められます。</p>
-    <div class="cta-row"><button class="btn btn-ink btn-lg" type="button" id="start2">Googleでログインして始める <span aria-hidden="true">→</span></button></div>
+  <section id="start" class="wrap" style="scroll-margin-top:80px">
+    <h2>始め方(各自のMacで)</h2>
+    <p class="sub">AIのレビューは、あなたのMacで、あなたのClaudeを使って動きます。APIキーは要りません。</p>
+    <div class="setup">
+      <div class="card">
+        <h3>用意するもの</h3>
+        <ul class="list">
+          <li>Node.js 20.9 以上</li>
+          <li>Claude Code(インストールして、ログイン済みであること)</li>
+          <li>GitHubの招待(コードのリポジトリは非公開です。管理者に、招待を頼んでください)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>ターミナルで、順に実行</h3>
+        <pre class="code" id="cmds">git clone https://github.com/kawai-mdgc/creative-review-app.git
+cd creative-review-app
+npm install
+npx playwright install chromium
+cp .env.example .env.local
+npm run dev</pre>
+        <div class="row-btn"><button class="btn btn-ghost" type="button" id="copy">コマンドをコピー</button><span class="note" id="copied" aria-live="polite" style="margin:0"></span></div>
+        <p class="note">そのあと、<code>.env.local</code> の <code>REVIEW_PROVIDER=claude-code</code> の行の先頭の # を外して、<code>npm run dev</code> をもう一度起動します。くわしい手順は、リポジトリの README にあります。</p>
+      </div>
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-ink btn-lg" href="http://localhost:3000">ツールを開く <span aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost btn-lg" href="https://github.com/kawai-mdgc/creative-review-app">コードを見る(招待された人のみ)</a>
+    </div>
+    <p class="note">「ツールを開く」は、自分のMacで <code>npm run dev</code> を動かしているときだけ開きます。</p>
   </section>
 </main>
 
-<footer>Creative Review ・ 社内ベータ版 <br>これはデザインの確認用ページです。ログインボタンは、実際のツールでのみ動きます。</footer>
-
+<footer>Creative Review ・ 社内ベータ版</footer>
 <script>
-  // 確認用ページなので、ボタンは押しても移動しない。押したときの案内だけ出す
-  document.querySelectorAll("#login, #start, #start2").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var n = document.querySelector("footer");
-      n.scrollIntoView({ behavior: "smooth", block: "end" });
-    });
+  document.getElementById("copy").addEventListener("click", function () {
+    var text = document.getElementById("cmds").textContent;
+    var done = function (m) { document.getElementById("copied").textContent = m; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done("コピーしました"); }, function () { done("コピーできませんでした。上の文字を選んでコピーしてください"); });
+    } else { done("上の文字を選んでコピーしてください"); }
   });
-  // 狭い画面では、ヘッダーのボタンの文字を短くする
-  var mq = window.matchMedia("(max-width: 480px)");
-  function sync() { var s = document.querySelector(".btn-login-short"); if (s) s.hidden = !mq.matches; }
-  sync(); mq.addEventListener("change", sync);
 </script>
 
 </body>
