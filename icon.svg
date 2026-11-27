@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <style>
+    .bg { fill: #0a0a0a; }
+    .mark { fill: #ffffff; }
+    .line { stroke: #ffffff; fill: none; }
+    .hole { fill: #0a0a0a; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #ffffff; }
+      .mark { fill: #0a0a0a; }
+      .line { stroke: #0a0a0a; }
+      .hole { fill: #ffffff; }
+    }
+  </style>
+  <rect class="bg" width="64" height="64" rx="16"/>
+  <rect class="line" x="14" y="18" width="34" height="30" rx="5" stroke-width="4"/>
+  <circle class="bg" cx="46" cy="20" r="12"/>
+  <circle class="mark" cx="46" cy="20" r="8.5"/>
+  <circle class="hole" cx="46" cy="20" r="3.2"/>
+</svg>
