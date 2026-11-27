@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Creative Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<style>
+  /* 構成: 上にヘッダー(右端に「Googleでログイン」)、ヒーロー+見本、特長、使い方、ブランド共有、フッター。白黒のモノクロ */
+  :root {
+    --bg: #fafafa; --surface: #ffffff; --surface-2: #f0f0f0; --ink: #171717; --muted: #6b6b6b;
+    --line: #e4e4e4; --line-strong: #cfcfcf; --on-ink: #fafafa;
+    --red: #e11d48; --amber: #d97706; --sky: #0284c7;
+    --font: "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #101010; --surface: #181818; --surface-2: #242424; --ink: #f2f2f2; --muted: #a3a3a3;
+      --line: #2c2c2c; --line-strong: #444; --on-ink: #101010; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #101010; --surface: #181818; --surface-2: #242424; --ink: #f2f2f2; --muted: #a3a3a3;
+    --line: #2c2c2c; --line-strong: #444; --on-ink: #101010; color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 15px; line-height: 1.7;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; line-height: 1.25; margin: 0; }
+  p { margin: 0; }
+
+  /* ヘッダー */
+  header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--bg); }
+  .bar { display: flex; align-items: center; gap: 12px; height: 58px; }
+  .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+  .brand svg { width: 28px; height: 28px; }
+  .grow { flex: 1; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; font: inherit; font-weight: 700; font-size: 13px; padding: 9px 18px; cursor: pointer; border: 1px solid transparent; white-space: nowrap; }
+  .btn-ink { background: var(--ink); color: var(--on-ink); }
+  .btn-ghost { border-color: var(--line-strong); background: transparent; color: var(--ink); }
+  .btn-lg { padding: 13px 24px; font-size: 15px; }
+  .btn:focus-visible, a:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  .gicon { width: 16px; height: 16px; }
+
+  /* ヒーロー */
+  .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; padding-block: 72px 80px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: var(--muted); }
+  .eyebrow i { width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+  .hero h1 { font-size: clamp(2.4rem, 5.4vw, 3.7rem); font-weight: 900; margin-top: 20px; }
+  .hero h1 span { color: var(--muted); }
+  .lead { margin-top: 20px; color: var(--muted); max-width: 34rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .note { margin-top: 14px; font-size: 12px; color: var(--muted); }
+
+  /* 見本(CSSで描いたバナーと、ピン) */
+  .mock { position: relative; aspect-ratio: 1; width: 100%; max-width: 25rem; margin: 0 auto; }
+  .banner { position: absolute; inset: 0; transform: rotate(-3deg); border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: #ececec; box-shadow: 0 18px 40px -22px rgba(0,0,0,.35); }
+  .banner .floor { position: absolute; inset: 52% 0 0 0; background: #d8d8d8; }
+  .banner .disc { position: absolute; right: 8%; bottom: 8%; width: 38%; aspect-ratio: 1; border-radius: 50%; background: #b9b9b9; }
+  .banner .t { position: absolute; left: 7%; color: #171717; font-weight: 900; }
+  .banner .t1 { top: 8%; font-size: 10px; letter-spacing: .14em; color: #8a8a8a; font-weight: 700; }
+  .banner .t2 { top: 19%; font-size: 21px; line-height: 1.3; }
+  .banner .t3 { top: 49%; font-size: 14px; color: #525252; }
+  .banner .btnmock { position: absolute; left: 7%; bottom: 7%; width: 36%; height: 9%; border-radius: 999px; background: #c4c4c4; color: #fff; font-size: 9px; font-weight: 700; display: grid; place-items: center; }
+  .frame { position: absolute; border: 2px solid; border-radius: 6px; }
+  .pin { position: absolute; width: 26px; height: 26px; border-radius: 50%; color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff, 0 6px 14px rgba(0,0,0,.3); }
+  .fb { position: absolute; right: -8px; bottom: -14px; width: 68%; transform: rotate(2deg); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; box-shadow: 0 18px 36px -18px rgba(0,0,0,.4); font-size: 12px; line-height: 1.6; }
+  .fb b { color: var(--red); }
+  .fb .row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+  .fb .n { width: 18px; height: 18px; border-radius: 50%; background: var(--red); color: #fff; font-size: 10px; display: grid; place-items: center; font-weight: 700; }
+  .fb .fix { margin-top: 6px; background: var(--surface-2); border-radius: 10px; padding: 8px 10px; }
+
+  /* 区切り */
+  .band { border-block: 1px solid var(--line); background: var(--surface); margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
+  section { padding-block: 72px; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 900; }
+  .sub { margin-top: 10px; color: var(--muted); max-width: 40rem; }
+
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 32px; margin-top: 40px; }
+  .feat svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .feat .ic { width: 44px; height: 44px; border-radius: 12px; background: var(--surface-2); display: grid; place-items: center; }
+  .feat h3 { font-size: 16px; margin-top: 16px; }
+  .feat p { margin-top: 8px; font-size: 14px; color: var(--muted); }
+
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px; padding: 0; list-style: none; }
+  .steps li { background: var(--surface-2); border-radius: 18px; padding: 22px; }
+  .steps .num { font-weight: 900; font-size: 30px; color: var(--line-strong); line-height: 1; }
+  .steps h3 { font-size: 15px; margin-top: 14px; }
+  .steps p { margin-top: 6px; font-size: 13.5px; color: var(--muted); }
+
+  .share { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 36px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 26px; }
+  .card h3 { font-size: 17px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .chip { font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--surface-2); color: var(--muted); }
+  .card p { margin-top: 10px; font-size: 14px; color: var(--muted); }
+  .card.dash { border-style: dashed; border-color: var(--line-strong); background: transparent; }
+
+  .closing { text-align: center; }
+  .closing h2 { max-width: 28rem; margin: 0 auto; }
+  .closing .cta-row { justify-content: center; }
+
+  footer { border-top: 1px solid var(--line); margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 28px max(16px, env(safe-area-inset-left, 0px)) 36px; color: var(--muted); font-size: 12.5px; text-align: center; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding-block: 48px 56px; }
+    .grid3 { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .share { grid-template-columns: 1fr; }
+    section { padding-block: 52px; }
+  }
+  @media (max-width: 480px) {
+    .steps { grid-template-columns: 1fr; }
+    .btn-login-text { display: none; }
+    .banner .t2 { font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .pin { animation: pop .5s ease-out both; }
+    @keyframes pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  }
+</style>
+
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Creative Review">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="var(--ink)"/><circle cx="32" cy="32" r="14" fill="var(--bg)"/><circle cx="32" cy="32" r="5" fill="var(--ink)"/></svg>
+      Creative Review
+    </a>
+    <span class="grow"></span>
+    <button class="btn btn-ink" type="button" id="login" aria-label="Googleでログイン">
+      <svg class="gicon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.6 4.6 0 0 1-2 3v2.5h3.3c1.9-1.8 2.9-4.4 2.9-7.3Z"/><path fill="#fff" opacity=".85" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.5c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.600-4.100H3v2.600A10 10 0 0 0 12 22Z"/><path fill="#fff" opacity=".7" d="M6.400 13.900a6 6 0 0 1 0-3.800V7.500H3a10 10 0 0 0 0 9l3.400-2.600Z"/><path fill="#fff" opacity=".55" d="M12 6c1.500 0 2.800.5 3.800 1.500l2.900-2.900A10 10 0 0 0 3 7.500l3.400 2.600C7.200 7.800 9.400 6 12 6Z"/></svg>
+      <span class="btn-login-text">Googleでログイン</span><span class="btn-login-short" hidden>ログイン</span>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow"><i></i>レビュー前のセルフチェックに</p>
+      <h1>直す場所が、<br><span>一目でわかる。</span></h1>
+      <p class="lead">バナー・LP・SNS画像をアップロードするだけ。改善点を画像の上にピンで示し、「どこを・どう変えるか」まで具体的に提案します。AIで直すための依頼文も作れます。</p>
+      <div class="cta-row">
+        <button class="btn btn-ink btn-lg" type="button" id="start">Googleでログインして始める <span aria-hidden="true">→</span></button>
+        <a class="btn btn-ghost btn-lg" href="#how">使い方を見る</a>
+      </div>
+      <p class="note">会社のGoogleアカウントでログインできます。ブランドの登録・変更は、デザイナーだけが行えます。</p>
+    </div>
+
+    <div class="mock" aria-hidden="true">
+      <div class="banner">
+        <div class="floor"></div><div class="disc"></div>
+        <p class="t t1">BELLA SKIN</p>
+        <p class="t t2">うるおいが続く、<br>新しい保湿ケア</p>
+        <p class="t t3">初回限定 50%OFF</p>
+        <div class="btnmock">詳しくはこちら</div>
+        <div class="frame" style="left:5.5%;bottom:5.5%;width:39%;height:12%;border-color:var(--red)"></div>
+        <div class="frame" style="left:5.5%;top:47%;width:75%;height:8%;border-color:var(--amber)"></div>
+        <div class="frame" style="left:5.5%;top:17%;width:56%;height:25%;border-color:var(--sky)"></div>
+      </div>
+      <span class="pin" style="left:2%;bottom:14%;background:var(--red);animation-delay:.3s">1</span>
+      <span class="pin" style="left:2%;top:46%;background:var(--amber);animation-delay:.5s">2</span>
+      <span class="pin" style="left:2%;top:16%;background:var(--sky);animation-delay:.7s">3</span>
+      <div class="fb">
+        <div class="row"><span class="n">1</span><b>要修正</b><span style="color:var(--muted)">左下のボタン</span></div>
+        <p>ボタンの文字が、帯の中で上に寄って見える。</p>
+        <p class="fix"><b style="color:var(--ink)">こう直す</b><br>上の余白と下の余白が同じに見える位置へ置き直す。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <section class="wrap" style="padding-block:64px">
+      <h2>できること</h2>
+      <div class="grid3">
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-6.500-5.600-6.500-11a6.500 6.500 0 1 1 13 0c0 5.400-6.500 11-6.500 11Zm0-8.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5Z"/></svg></div><h3>直す場所が画像に出る</h3><p>指摘は番号つきのピンで画像の上に表示。文章を読み解かなくても、どこを直すか一目で分かります。</p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM4 9h16M9 9v10"/></svg></div><h3>ブランドらしさで判定</h3><p>公式ロゴ・LP・ガイドラインを登録すると、色コードやロゴの扱いまで、そのブランドの基準でチェックします。</p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500"/></svg></div><h3>そのまま直せる修正案</h3><p>「もっと目立たせて」ではなく、「どこを・どれくらい・どう変えるか」を数値や色コードで具体的に提案します。</p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 7v5l3 2M4 12a8 8 0 1 0 2.300-5.600M4 5v4h4"/></svg></div><h3>履歴に残る</h3><p>レビューの結果は自動で保存。あとから開き直して、直したかどうかを見比べられます。</p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h14v12H8l-3 3V4Zm4 4h6M9 11h4"/></svg></div><h3>AIに渡す依頼文まで作る</h3><p>指摘を反映した、画像AI用の依頼文を作成。ロゴの決まりや、図形の中の文字の収まりも入ります。</p></div>
+        <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h7v14H4zM13 5h7v14h-7z"/></svg></div><h3>ビフォー・アフターで確認</h3><p>AIで直した画像を貼ると、元と見比べられます。ロゴは公式のファイルに差し替えられます。</p></div>
+      </div>
+    </section>
+  </div>
+
+  <section id="how" class="wrap">
+    <h2>使い方</h2>
+    <p class="sub">ログインしたら、画像を入れて、直したい方向を選ぶだけです。</p>
+    <ol class="steps">
+      <li><span class="num">1</span><h3>画像を入れる</h3><p>バナー・LP・SNS画像をドラッグ、または⌘Vで貼り付けます。</p></li>
+      <li><span class="num">2</span><h3>ブランドと方向を選ぶ</h3><p>登録済みのブランドと、「AI感をなくす」などの直し方を選びます。</p></li>
+      <li><span class="num">3</span><h3>ピンを見て直す</h3><p>「まず直すこと」から着手。ピンを押すと詳しい説明に飛びます。</p></li>
+      <li><span class="num">4</span><h3>AIで直して見比べる</h3><p>依頼文を画像AIに貼り、できた画像を貼り付けて見比べます。</p></li>
+    </ol>
+  </section>
+
+  <div class="band">
+    <section class="wrap" style="padding-block:64px">
+      <h2>ブランドは、みんなで同じものを</h2>
+      <p class="sub">ロゴ・公式LP・ガイドラインは、デザイナーが登録して公開。全員が、同じ最新のブランドを選べます。</p>
+      <div class="share">
+        <div class="card">
+          <h3>ブランド管理 <span class="chip">デザイナー</span></h3>
+          <p>ロゴ・公式LPのURL・ガイドラインを登録し、「公開」でみんなに反映します。登録・変更できるのは、あらかじめ決めたデザイナーだけです。</p>
+        </div>
+        <div class="card dash">
+          <h3>メンバー <span class="chip">全員</span></h3>
+          <p>レビューの実行と、公開されたブランドの選択ができます。「最新を取り込む」で、いつでも最新のブランドになります。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="wrap closing">
+    <h2>まず1枚、レビューしてみる</h2>
+    <p class="sub" style="margin-inline:auto">会社のGoogleアカウントで、すぐに始められます。</p>
+    <div class="cta-row"><button class="btn btn-ink btn-lg" type="button" id="start2">Googleでログインして始める <span aria-hidden="true">→</span></button></div>
+  </section>
+</main>
+
+<footer>Creative Review ・ 社内ベータ版 <br>これはデザインの確認用ページです。ログインボタンは、実際のツールでのみ動きます。</footer>
+
+<script>
+  // 確認用ページなので、ボタンは押しても移動しない。押したときの案内だけ出す
+  document.querySelectorAll("#login, #start, #start2").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var n = document.querySelector("footer");
+      n.scrollIntoView({ behavior: "smooth", block: "end" });
+    });
+  });
+  // 狭い画面では、ヘッダーのボタンの文字を短くする
+  var mq = window.matchMedia("(max-width: 480px)");
+  function sync() { var s = document.querySelector(".btn-login-short"); if (s) s.hidden = !mq.matches; }
+  sync(); mq.addEventListener("change", sync);
+</script>
+
+</body>
+</html>
