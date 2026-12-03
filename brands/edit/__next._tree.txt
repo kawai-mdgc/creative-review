@@ -1,9 +1,9 @@
 :HL["/creative-review/_next/static/chunks/0t4-0i1dk39np.css","style"]
 :HL["/creative-review/_next/static/chunks/3j8408pu5aj3v.css","style"]
-:HL["/creative-review/_next/static/chunks/0f5rd0mbczn1m.css","style"]
+:HL["/creative-review/_next/static/chunks/1gzsffyf99jmg.css","style"]
 :HL["/creative-review/_next/static/media/605ce01b664af129-s.p.0wgildi0cnwt9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/creative-review/_next/static/media/6d74e39191e78e88-s.p.0fhiaplbf_4wa.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":"edit","h":96,"c":"$Q3"}]]
 1:[["children",{"s":"brands","h":96,"c":"$Q2"}]]
-0:{"b":"UV_YjzJUazbWcycU40qxq","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"V2TcseVuxrmMlmb9CJo-1","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
