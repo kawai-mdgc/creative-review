@@ -1,6 +1,6 @@
 :HL["/creative-review/_next/static/chunks/0t4-0i1dk39np.css","style"]
 :HL["/creative-review/_next/static/chunks/3j8408pu5aj3v.css","style"]
-:HL["/creative-review/_next/static/chunks/15g2huz-trk8m.css","style"]
+:HL["/creative-review/_next/static/chunks/0y_ebjwmignry.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"1kdNaihQd6NEDrlbGECgK","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"Ko-Xq7YPhMLXNloFQqdo1","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
