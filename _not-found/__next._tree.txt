@@ -3,4 +3,4 @@
 :HL["/creative-review/_next/static/chunks/1j2bltofv7x8p.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"/_not-found","h":96,"c":"$Q2"}]]
-0:{"b":"U89ZgI00c31mcqV3OiM01","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
+0:{"b":"MprtDrmKKC7RmCT43viMf","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
